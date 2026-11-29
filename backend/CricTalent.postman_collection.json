@@ -1,0 +1,357 @@
+{
+  "info": {
+    "name": "CricTalent Backend API",
+    "description": "Complete Postman collection for CricTalent Phase 12 Backend (Node.js + Express + MongoDB + JWT)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Player",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Virat Player\",\n  \"email\": \"player@crictalent.com\",\n  \"password\": \"Player123!\",\n  \"role\": \"player\",\n  \"city\": \"Mumbai\",\n  \"age\": 19,\n  \"cricketRole\": \"Batsman\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Coach",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Rahul Coach\",\n  \"email\": \"coach@crictalent.com\",\n  \"password\": \"Coach123!\",\n  \"role\": \"coach\",\n  \"academyName\": \"Greenfield Cricket Academy\",\n  \"city\": \"Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"player@crictalent.com\",\n  \"password\": \"Player123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Get My Player Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/players/me"
+          }
+        },
+        {
+          "name": "Update My Player Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/players/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Pune\",\n  \"battingStyle\": \"Right-Handed\",\n  \"bowlingStyle\": \"Right-Arm Medium\",\n  \"experienceYears\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "Discover Players",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/players?city=Pune&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Player by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/players/:id"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coaches",
+      "item": [
+        {
+          "name": "Get My Coach Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/coaches/me"
+          }
+        },
+        {
+          "name": "Update My Coach Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/coaches/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"academyName\": \"Greenfield Cricket Academy\",\n  \"city\": \"Pune\",\n  \"coachingExperience\": 8,\n  \"coachingSpecialization\": \"Pace Bowling\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Coaches",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/coaches"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "item": [
+        {
+          "name": "Create Match",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/matches",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matchName\": \"District U-23 Trophy\",\n  \"opponentTeam\": \"Pune Strikers\",\n  \"date\": \"2026-11-20\",\n  \"format\": \"T20\",\n  \"venue\": \"Nehru Stadium\",\n  \"result\": \"Won\",\n  \"batting\": {\n    \"runsScored\": 64,\n    \"ballsFaced\": 42,\n    \"fours\": 6,\n    \"sixes\": 2,\n    \"dismissalStatus\": \"Out\"\n  },\n  \"bowling\": {\n    \"oversBowled\": \"4.2\",\n    \"maidens\": 0,\n    \"runsConceded\": 28,\n    \"wicketsTaken\": 2\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Matches & Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/matches"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "Add Video Metadata",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/videos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cover Drive Net Session\",\n  \"category\": \"Batting\",\n  \"description\": \"Practicing front-foot drives against pace.\",\n  \"videoUri\": \"https://example.com/videos/cover-drive.mp4\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Videos",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/videos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shortlists",
+      "item": [
+        {
+          "name": "Add to Shortlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/shortlists",
+            "body": { "mode": "raw", "raw": "{\n  \"playerId\": \"<PLAYER_USER_ID>\"\n}" }
+          }
+        },
+        {
+          "name": "Get Shortlists",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/shortlists"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trials",
+      "item": [
+        {
+          "name": "Create Trial",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/trials",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trialName\": \"State U-23 Selection Trial\",\n  \"academyName\": \"Greenfield Cricket Academy\",\n  \"description\": \"Open selection trial for emerging cricketers.\",\n  \"location\": \"Pune\",\n  \"trialDate\": \"2026-12-20\",\n  \"reportingTime\": \"08:00 AM\",\n  \"applicationDeadline\": \"2026-12-15\",\n  \"minAge\": 16,\n  \"maxAge\": 23,\n  \"requiredRole\": \"Batsman\",\n  \"eligibilityCriteria\": \"Players aged 16-23\",\n  \"contactInformation\": \"trials@greenfield.demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Trials",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/trials?status=active&page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Apply to Trial",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/applications",
+            "body": { "mode": "raw", "raw": "{\n  \"trialId\": \"<TRIAL_ID>\"\n}" }
+          }
+        },
+        {
+          "name": "My Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/applications/my-applications"
+          }
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/applications/:id/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"shortlisted\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Verify Player",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/admin/verifications/players/:id",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"verified\"\n}" }
+          }
+        },
+        {
+          "name": "Admin Reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/reports"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Mark All Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications/read-all"
+          }
+        }
+      ]
+    }
+  ]
+}
